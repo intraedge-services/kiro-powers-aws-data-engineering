@@ -1,0 +1,48 @@
+# Team Configuration Template
+# Place this file at: .kiro/data-eng-team-config.yaml
+# This configuration layers ON TOP of Power defaults
+# Precedence: Power defaults < team config < project config
+
+# Team identification
+team:
+  name: my-data-team
+  lead: lead@company.com
+  slack_channel: "#data-engineering"
+
+# Override naming conventions for your team
+naming:
+  jobPattern: "{team}-{project}-{pipeline}-{job}"
+  s3PathPattern: "s3://{bucket}/{team}/{layer}/{domain}/{table}/"
+
+# Additional required tags for your team
+tagging:
+  custom:
+    - key: TeamLead
+      value: "{team.lead}"
+      source: config
+    - key: SlackChannel
+      value: "{team.slack_channel}"
+      source: config
+    - key: CostAllocation
+      value: ""
+      source: user-input
+
+# Team-specific defaults (override Power defaults)
+defaults:
+  workerType: G.2X          # Team prefers G.2X
+  numberOfWorkers: 5        # Team default
+  jobTimeout: 120           # 2 hours
+  dataClassification: internal  # Team default classification
+
+# Shared libraries your team uses
+sharedLibraries:
+  - name: team-utils
+    s3Path: "s3://team-artifacts/libs/team-utils-1.0.0.zip"
+  - name: team-transforms
+    s3Path: "s3://team-artifacts/libs/team-transforms-2.1.0.zip"
+
+# Team coding standards (extend base-standards)
+standards:
+  maxJobDPU: 20             # Team budget limit
+  requiredReviewers: 2      # PR review requirement
+  branchProtection: true    # Enforce branch protection

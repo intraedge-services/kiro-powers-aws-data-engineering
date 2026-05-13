@@ -1,0 +1,36 @@
+{
+  "name": "kiro-powers-aws-data-engineering",
+  "version": "1.0.0",
+  "description": "A Kiro Power that accelerates AWS data engineering development by generating production-ready Glue jobs, ETL templates, infrastructure patterns, tagging standards, and reusable project scaffolding.",
+  "keywords": [
+    "aws",
+    "glue",
+    "data-engineering",
+    "etl",
+    "pyspark",
+    "cdk",
+    "datalake",
+    "s3",
+    "athena",
+    "step-functions",
+    "lake-formation",
+    "eventbridge",
+    "data-quality",
+    "infrastructure-as-code"
+  ],
+  "author": "Data Engineering Team",
+  "license": "MIT",
+  "kpiPower": {
+    "displayName": "AWS Data Engineering",
+    "category": "data-engineering",
+    "mcpServers": {
+      "aws-data-engineering": {
+        "command": "uvx",
+        "args": ["awslabs.aws-data-engineering-mcp-server@latest"],
+        "env": {
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        }
+      }
+    }
+  }
+}
